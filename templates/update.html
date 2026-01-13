@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg rounded-4 w-50">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4 fw-bold">Update</h4>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Book Name</label>
+                    <input type="text" name="name" class="form-control" value='{{form.book_name}}'>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Author</label>
+                    <input type="text" name="author" class="form-control" value='{{form.author}}'>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" id="status" class="form-control">
+                        <option value="Available" {% if form.status == "Available" %}selected{% endif %}>Available</option>
+                        <option value="Unavailable" {% if form.status == "Unavailable" %}selected{% endif %}>Unavailable</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Available Copies</label>
+                    <input type="number" name="number" class="form-control" value='{{form.number}}'>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Genre</label>
+                    <input type="text" name="genre" class="form-control" value='{{form.genre}}'>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-outline-primary px-4 rounded-pill">
+                        Confirm
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+{% if books %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg rounded-4 w-75">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4 fw-bold">📚 Book List</h4>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Book Name</th>
+                            <th>Author</th>
+                            <th>Status</th>
+                            <th>Copies Available</th>
+                            <th>Genre</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in books %}
+                        <tr>
+                            <td>{{i.book_name}}</td>
+                            <td>{{i.author}}</td>
+                            <td>
+                                {% if i.status == "Available" %}
+                                <span class='badge bg-success'>
+                                    {{i.status}}
+                                </span>
+                                {% else %}
+                                <span class='badge bg-danger'>
+                                    {{i.status}}
+                                </span>
+                                {% endif %}
+                            </td>
+                            <td>{{i.number}}</td>
+                            <td>
+                                <span class="badge text-dark">{{i.genre}}</span>
+                            </td>
+                            <td>
+                                <a href="{% url "uprec" i.id %}" class="btn btn-sm btn-primary me-2"><i class="fa-regular fa-pen-to-square"></i></a>
+                                <a href="{% url "delete" i.id %}" class="btn btn-sm btn-danger"><i class="fa-regular fa-trash-can"></i></a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <br>
+                <div class="text-center mt-4">
+                  <a href="{% url "add" %}" class="btn btn-outline-success px-4 py-2 rounded-pill">
+                    Add Books
+                  </a>
+              </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg rounded-4 w-75">
+        <div class="card-body">
+
+            <h4 class="text-center mb-4 fw-bold">Books Out of Stock ⚠️</h4>
+       </div>
+       <div class="text-center pb-4">
+                  <a href="{% url "add" %}" class="btn btn-outline-success px-4 py-2 rounded-pill">
+                    Add Books
+                  </a>
+              </div>
+    </div>
+</div>
+{% endif %}
+{% endblock content %}
